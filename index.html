@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Studio - Agencia Audiovisual & Redes Sociales</title>
+
+  <!-- Fuentes y Iconos -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-soft: #0f172a;
+      --primary: #6366f1;
+      --primary-soft: rgba(99, 102, 241, 0.15);
+      --accent: #f97316;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --card: #020617;
+      --border: rgba(148, 163, 184, 0.25);
+      --radius-lg: 18px;
+      --radius-full: 999px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.75);
+      --transition: all 0.2s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0, #020617 45%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.75), transparent);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 20% 20%, #f97316, #6366f1);
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: white;
+      box-shadow: 0 10px 25px rgba(99, 102, 241, 0.5);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .logo-text span:first-child {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .logo-text span:last-child {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      position: relative;
+      padding-bottom: 3px;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.18s ease;
+      border-radius: 999px;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      border-radius: var(--radius-full);
+      padding: 0.6rem 1.4rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 15px 30px rgba(99, 102, 241, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) scale(1.01);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.85);
+    }
+
+    .btn-outline {
+      border-color: var(--border);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--muted);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--text);
+      background: rgba(30, 64, 175, 0.4);
+    }
+
+    .mobile-toggle {
+      display: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.8);
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .pill span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .hero-title {
+      font-size: clamp(2.15rem, 3.3vw, 3rem);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 470px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: var(--radius-full);
+      border: 1px dashed rgba(148, 163, 184, 0.5);
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-meta div strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .hero-right {
+      position: relative;
+    }
+
+    .hero-card {
+      border-radius: 26px;
+      background: radial-gradient(circle at top left, rgba(99, 102, 241, 0.35), transparent 55%), rgba(15, 23, 42, 0.96);
+      box-shadow: var(--shadow-soft);
+      padding: 1.3rem;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 0.3rem 0.8rem;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.2);
+    }
+
+    .hero-card-main {
+      border-radius: 18px;
+      padding: 0.85rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: radial-gradient(circle at top, rgba(15, 118, 110, 0.3), rgba(15, 23, 42, 0.95));
+      margin-bottom: 1rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .hero-stats div span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.7rem;
+    }
+
+    .hero-stats div strong {
+      font-size: 1rem;
+    }
+
+    .hero-timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.4rem;
+      margin-top: 0.8rem;
+    }
+
+    .hero-timeline div {
+      height: 34px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.7);
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .hero-timeline div span {
+      position: absolute;
+      inset: auto 0 0;
+      height: 60%;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      opacity: 0.9;
+    }
+
+    .hero-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .hero-avatar-group {
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: #0f172a;
+      border: 2px solid #020617;
+      display: grid;
+      place-items: center;
+      font-size: 0.7rem;
+    }
+
+    .hero-avatar:nth-child(2) {
+      margin-left: -10px;
+    }
+
+    .hero-avatar:nth-child(3) {
+      margin-left: -10px;
+    }
+
+    .hero-float {
+      position: absolute;
+      right: -10px;
+      top: 16%;
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 16px;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      font-size: 0.75rem;
+      box-shadow: 0 18px 30px rgba(15, 23, 42, 0.9);
+    }
+
+    .hero-float strong {
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+
+    .hero-tag {
+      position: absolute;
+      left: -12px;
+      bottom: 12%;
+      background: linear-gradient(135deg, #22c55e, #4ade80);
+      color: #022c22;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      box-shadow: 0 18px 35px rgba(22, 163, 74, 0.7);
+    }
+
+    /* SECTION GENERIC */
+    section {
+      padding: 3.5rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title span {
+      background: linear-gradient(120deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 460px;
+      margin: 0.25rem auto 0;
+    }
+
+    /* SERVICES */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .service-card {
+      background: radial-gradient(circle at top left, rgba(99, 102, 241, 0.24), rgba(15, 23, 42, 0.95));
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 1.1rem;
+      box-shadow: 0 15px 35px rgba(15, 23, 42, 0.75);
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+      border-color: rgba(129, 140, 248, 0.8);
+    }
+
+    .service-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      display: grid;
+      place-items: center;
+      margin-bottom: 0.6rem;
+      color: var(--accent);
+    }
+
+    .service-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .service-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      font-size: 0.75rem;
+    }
+
+    .service-tags span {
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--muted);
+    }
+
+    /* PORTFOLIO */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .work-card {
+      border-radius: 16px;
+      background: #020617;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      overflow: hidden;
+      transition: var(--transition);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .work-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 35px rgba(15, 23, 42, 0.9);
+    }
+
+    .work-thumb {
+      height: 150px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.8), rgba(15, 23, 42, 0.95));
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .work-thumb::before {
+      content: "Preview";
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.86);
+      color: #e5e7eb;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+    }
+
+    .work-thumb-icon {
+      font-size: 2rem;
+      opacity: 0.8;
+    }
+
+    .work-body {
+      padding: 0.8rem 0.85rem 0.9rem;
+      font-size: 0.82rem;
+    }
+
+    .work-title {
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .work-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.35rem;
+    }
+
+    /* PROCESS */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .step-card {
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 16px;
+      padding: 0.9rem;
+      border: 1px dashed rgba(148, 163, 184, 0.5);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .step-number {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.25);
+      border: 1px solid rgba(129, 140, 248, 0.8);
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+      color: #e5e7eb;
+      margin-bottom: 0.4rem;
+    }
+
+    .step-title {
+      color: var(--text);
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+      font-size: 0.9rem;
+    }
+
+    /* PRICING */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .price-card {
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: 20px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 1.1rem;
+      position: relative;
+      box-shadow: 0 18px 35px rgba(15, 23, 42, 0.9);
+    }
+
+    .price-card.featured {
+      border-color: rgba(96, 165, 250, 0.9);
+      box-shadow: 0 22px 45px rgba(37, 99, 235, 0.7);
+      transform: translateY(-6px);
+    }
+
+    .price-chip {
+      position: absolute;
+      top: 1.1rem;
+      right: 1rem;
+      font-size: 0.7rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(129, 140, 248, 0.8);
+    }
+
+    .price-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.1rem;
+    }
+
+    .price-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .price-amount {
+      margin-bottom: 0.7rem;
+    }
+
+    .price-amount strong {
+      font-size: 1.4rem;
+    }
+
+    .price-amount span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .price-features {
+      list-style: none;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .price-features li {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .price-features li i {
+      font-size: 0.8rem;
+      color: #22c55e;
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.6rem;
+      align-items: flex-start;
+    }
+
+    .contact-card {
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 1.2rem;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+    }
+
+    .contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      margin-bottom: 0.7rem;
+      font-size: 0.85rem;
+    }
+
+    .contact-row span {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .whatsapp-card {
+      border-radius: 16px;
+      padding: 0.9rem;
+      background: radial-gradient(circle at top left, rgba(22, 163, 74, 0.45), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(74, 222, 128, 0.75);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      margin-top: 0.7rem;
+    }
+
+    .whatsapp-card a {
+      font-size: 0.8rem;
+    }
+
+    .contact-form-card {
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 1.1rem;
+    }
+
+    .form-group {
+      margin-bottom: 0.7rem;
+      font-size: 0.8rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .form-control, textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 0.5rem 0.6rem;
+      font-size: 0.83rem;
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-control:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.5);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 1.2rem 0 1.7rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 1rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 0.6rem;
+      font-size: 1.05rem;
+    }
+
+    .footer-social a {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      transition: var(--transition);
+    }
+
+    .footer-social a:hover {
+      border-color: var(--primary);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .hero-right {
+        order: -1;
+      }
+
+      .services-grid,
+      .portfolio-grid,
+      .pricing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      .mobile-menu {
+        display: none;
+        flex-direction: column;
+        gap: 0.8rem;
+        margin-top: 0.6rem;
+        padding-bottom: 0.5rem;
+      }
+
+      .mobile-menu a {
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      .mobile-menu .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .services-grid,
+      .portfolio-grid,
+      .pricing-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 3.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER / NAV -->
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <div class="logo">
+          <div class="logo-mark">N</div>
+          <div class="logo-text">
+            <span>Nova Studio</span>
+            <span>Audiovisual & Social</span>
+          </div>
+        </div>
+
+        <div class="nav-links">
+          <a href="#servicios">Servicios</a>
+          <a href="#portafolio">Portafolio</a>
+          <a href="#proceso">Proceso</a>
+          <a href="#planes">Planes</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+
+        <div class="nav-cta">
+          <a href="#contacto" class="btn btn-outline">
+            <i class="fa-regular fa-calendar"></i> Brief express
+          </a>
+          <a href="https://wa.me/00000000000" target="_blank" class="btn btn-primary">
+            <i class="fa-brands fa-whatsapp"></i> Escríbenos
+          </a>
+        </div>
+
+        <div class="mobile-toggle" id="mobileToggle">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+      </nav>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#servicios">Servicios</a>
+        <a href="#portafolio">Portafolio</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#planes">Planes</a>
+        <a href="#contacto">Contacto</a>
+        <a href="https://wa.me/00000000000" target="_blank" class="btn btn-primary">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">
+            <span><i class="fa-solid fa-bolt"></i></span>
+            Agencia audiovisual enfocada en redes sociales
+          </div>
+          <h1 class="hero-title">
+            Creamos contenido que
+            <span>se guarda, se comparte y se vuelve tendencia.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Nos encargamos de tus reels, TikToks, videos de YouTube, diseño gráfico básico, fotografía
+            y manejo completo de tus cuentas para que tú te enfoques en tu negocio.
+          </p>
+
+          <div class="hero-badges">
+            <div class="badge">Reels & TikToks optimizados</div>
+            <div class="badge">Estrategia de contenido</div>
+            <div class="badge">Gestión de redes y anuncios</div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#contacto" class="btn btn-primary">
+              <i class="fa-regular fa-paper-plane"></i> Agenda una llamada
+            </a>
+            <a href="#portafolio" class="btn btn-outline">
+              <i class="fa-regular fa-circle-play"></i> Ver trabajos
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <div>
+              <strong>+150</strong>
+              piezas de contenido creadas
+            </div>
+            <div>
+              <strong>+20</strong>
+              marcas y emprendimientos
+            </div>
+            <div>
+              <strong>+1M</strong>
+              visualizaciones acumuladas
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-card">
+            <div class="hero-card-header">
+              <div class="chip">
+                <span class="status-dot"></span>
+                Calendario de contenido activo
+              </div>
+              <span style="font-size:0.75rem;color:var(--muted);">
+                Semana actual
+              </span>
+            </div>
+
+            <div class="hero-card-main">
+              <div class="hero-stats">
+                <div>
+                  <span>Reels / TikTok</span>
+                  <strong>12</strong>
+                </div>
+                <div>
+                  <span>Videos YouTube</span>
+                  <strong>4</strong>
+                </div>
+                <div>
+                  <span>Feed estático</span>
+                  <strong>9</strong>
+                </div>
+              </div>
+
+              <div class="hero-timeline">
+                <div><span style="width: 85%;"></span></div>
+                <div><span style="width: 65%;"></span></div>
+                <div><span style="width: 45%;"></span></div>
+                <div><span style="width: 90%;"></span></div>
+              </div>
+            </div>
+
+            <div class="hero-card-footer">
+              <div>
+                Entregas promedio: <strong>48h</strong>
+              </div>
+              <div class="hero-avatar-group">
+                <div class="hero-avatar">
+                  <i class="fa-solid fa-video"></i>
+                </div>
+                <div class="hero-avatar">
+                  <i class="fa-solid fa-pen-nib"></i>
+                </div>
+                <div class="hero-avatar">
+                  <i class="fa-solid fa-chart-line"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-float">
+            <div style="margin-bottom:0.2rem;">
+              Marca de ropa urbana
+            </div>
+            <div>
+              <strong>+238%</strong> alcance en 30 días
+            </div>
+          </div>
+
+          <div class="hero-tag">
+            Ideal para <strong>emprendimientos</strong> & <strong>marcas personales</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="servicios">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Servicios</div>
+          <h2 class="section-title">Todo el contenido que tu <span>marca necesita</span></h2>
+          <p class="section-subtitle">
+            Nos adaptamos a tu estilo, rubro y objetivos. Producción, edición y estrategia para
+            redes sociales en un solo lugar.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fa-solid fa-clapperboard"></i>
+            </div>
+            <div class="service-title">Reels & TikToks</div>
+            <div class="service-text">
+              Guion corto, grabación, edición dinámica, subtítulos y formatos listos para subir.
+              Optimizados para retención y guardados.
+            </div>
+            <div class="service-tags">
+              <span>Edición vertical</span>
+              <span>Subtítulos dinámicos</span>
+              <span>Transiciones</span>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fa-brands fa-youtube"></i>
+            </div>
+            <div class="service-title">Videos para YouTube</div>
+            <div class="service-text">
+              Edición de videos tipo vlog, tutorial, podcast o review. Adaptamos tu contenido
+              para mantener a la audiencia enganchada.
+            </div>
+            <div class="service-tags">
+              <span>Intros & outros</span>
+              <span>Miniaturas</span>
+              <span>Mezcla de audio</span>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fa-solid fa-pen-nib"></i>
+            </div>
+            <div class="service-title">Diseño gráfico básico</div>
+            <div class="service-text">
+              Artes para feed, historias, banners y portadas. Mantén una línea gráfica coherente,
+              clara y atractiva.
+            </div>
+            <div class="service-tags">
+              <span>Posts carrusel</span>
+              <span>Historias</span>
+              <span>Brand kit</span>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fa-solid fa-camera"></i>
+            </div>
+            <div class="service-title">Fotografía de contenido</div>
+            <div class="service-text">
+              Sesiones fotográficas para productos, equipo, lifestyle y branding, pensadas para redes sociales.
+            </div>
+            <div class="service-tags">
+              <span>Productos</span>
+              <span>Retratos</span>
+              <span>Feed estético</span>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fa-solid fa-hashtag"></i>
+            </div>
+            <div class="service-title">Manejo de cuentas</div>
+            <div class="service-text">
+              Plan de contenido, calendario mensual, copywriting, hashtags, publicación y respuesta básica a mensajes.
+            </div>
+            <div class="service-tags">
+              <span>Instagram</span>
+              <span>TikTok</span>
+              <span>Facebook</span>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fa-solid fa-bullhorn"></i>
+            </div>
+            <div class="service-title">Marketing & anuncios</div>
+            <div class="service-text">
+              Campañas simples de pauta en redes sociales para aumentar alcance, tráfico o mensajes de clientes.
+            </div>
+            <div class="service-tags">
+              <span>Métas Ads</span>
+              <span>Campañas tráfico</span>
+              <span>Reportes básicos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portafolio">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Portafolio</div>
+          <h2 class="section-title">Algunos de nuestros <span>últimos proyectos</span></h2>
+          <p class="section-subtitle">
+            Te dejamos ejemplos de formatos que podemos trabajar contigo. Sustituye estos bloques
+            con tus propios links, capturas y miniaturas.
+          </p>
+        </div>
+
+        <div class="portfolio-grid">
+          <div class="work-card">
+            <div class="work-thumb">
+              <i class="fa-brands fa-tiktok work-thumb-icon"></i>
+            </div>
+            <div class="work-body">
+              <div class="work-title">Reels para marca de ropa</div>
+              <div style="color:var(--muted);font-size:0.8rem;">
+                Clips dinámicos, transiciones rápidas y audio en tendencia para colecciones semanales.
+              </div>
+              <div class="work-meta">
+                <span>+120K vistas</span>
+                <span><i class="fa-regular fa-clock"></i> 7 días</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-card">
+            <div class="work-thumb">
+              <i class="fa-brands fa-youtube work-thumb-icon"></i>
+            </div>
+            <div class="work-body">
+              <div class="work-title">Podcast para canal de negocios</div>
+              <div style="color:var(--muted);font-size:0.8rem;">
+                Edición de podcast con cortes, títulos y miniaturas para subir a YouTube y clips cortos.
+              </div>
+              <div class="work-meta">
+                <span>+35K views</span>
+                <span>4 episodios</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-card">
+            <div class="work-thumb">
+              <i class="fa-solid fa-image work-thumb-icon"></i>
+            </div>
+            <div class="work-body">
+              <div class="work-title">Feed para restaurante</div>
+              <div style="color:var(--muted);font-size:0.8rem;">
+                Fotografías de platos, diseño de menú visual y carruseles con ofertas semanales.
+              </div>
+              <div class="work-meta">
+                <span>+40% reservas</span>
+                <span>1 mes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="proceso">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Proceso</div>
+          <h2 class="section-title">¿Cómo trabajamos <span>contigo?</span></h2>
+          <p class="section-subtitle">
+            Te hacemos la vida fácil. Tú nos cuentas qué quieres lograr y nosotros
+            nos encargamos del resto.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <div class="step-title">Brief & estrategia</div>
+            Definimos objetivos, público, plataformas y estilo de contenido. Todo en una llamada de 30–45 minutos.
+          </div>
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <div class="step-title">Calendario de contenido</div>
+            Te proponemos ideas, formatos y fechas de publicación en un calendario simple y claro.
+          </div>
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <div class="step-title">Producción & edición</div>
+            Grabamos o trabajamos con tu material. Editamos, diseñamos y preparamos las piezas listas para publicar.
+          </div>
+          <div class="step-card">
+            <div class="step-number">4</div>
+            <div class="step-title">Publicación & mejora</div>
+            Publicamos (si lo deseas) y medimos resultados para ajustar contenido y mejorar mes a mes.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="planes">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Planes</div>
+          <h2 class="section-title">Planes pensados para <span>emprendimientos</span></h2>
+          <p class="section-subtitle">
+            Puedes modificar precios y cantidades según tu realidad. Estos son ejemplos de paquetes
+            habituales para redes sociales.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="price-title">Plan Starter</div>
+            <div class="price-sub">Ideal para emprendedores que recién empiezan.</div>
+            <div class="price-amount">
+              <strong>$150</strong> <span>/ mes aprox.</span>
+            </div>
+            <ul class="price-features">
+              <li><i class="fa-solid fa-check"></i> 4 reels / TikToks al mes</li>
+              <li><i class="fa-solid fa-check"></i> 4 diseños para feed</li>
+              <li><i class="fa-solid fa-check"></i> 1 sesión de fotos básica</li>
+              <li><i class="fa-solid fa-check"></i> Calendario mensual simple</li>
+            </ul>
+            <a href="#contacto" class="btn btn-outline" style="width:100%;justify-content:center;">
+              Quiero este plan
+            </a>
+          </div>
+
+          <div class="price-card featured">
+            <div class="price-chip">Más elegido</div>
+            <div class="price-title">Plan Crecimiento</div>
+            <div class="price-sub">Para marcas que quieren publicar de forma constante.</div>
+            <div class="price-amount">
+              <strong>$280</strong> <span>/ mes aprox.</span>
+            </div>
+            <ul class="price-features">
+              <li><i class="fa-solid fa-check"></i> 8 reels / TikToks al mes</li>
+              <li><i class="fa-solid fa-check"></i> 8 diseños para feed / historias</li>
+              <li><i class="fa-solid fa-check"></i> 1 video YouTube corto al mes</li>
+              <li><i class="fa-solid fa-check"></i> Manejo de 1 cuenta (IG o TikTok)</li>
+              <li><i class="fa-solid fa-check"></i> Reporte básico mensual</li>
+            </ul>
+            <a href="#contacto" class="btn btn-primary" style="width:100%;justify-content:center;">
+              Hablar sobre este plan
+            </a>
+          </div>
+
+          <div class="price-card">
+            <div class="price-title">Plan a medida</div>
+            <div class="price-sub">Para marcas que necesitan algo más específico.</div>
+            <div class="price-amount">
+              <strong>A convenir</strong> <span>/ proyecto</span>
+            </div>
+            <ul class="price-features">
+              <li><i class="fa-solid fa-check"></i> Estrategia personalizada</li>
+              <li><i class="fa-solid fa-check"></i> Creación de guiones & formatos</li>
+              <li><i class="fa-solid fa-check"></i> Producción en locación / estudio</li>
+              <li><i class="fa-solid fa-check"></i> Gestión multi-plataforma</li>
+            </ul>
+            <a href="#contacto" class="btn btn-outline" style="width:100%;justify-content:center;">
+              Cuéntanos tu idea
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contacto">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Contacto</div>
+          <h2 class="section-title">Hablemos de tu <span>contenido</span></h2>
+          <p class="section-subtitle">
+            Cuéntanos de tu emprendimiento, desde qué ciudad nos escribes y qué redes quieres potenciar.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="contact-row">
+              <span>¿Qué tipo de marcas trabajamos?</span>
+              Emprendimientos, profesionales independientes, restaurantes, tiendas de ropa, marcas personales
+              y negocios locales.
+            </div>
+            <div class="contact-row">
+              <span>Formatos principales</span>
+              Reels, TikToks, shorts, videos horizontales, fotos de producto, carruseles y piezas gráficas.
+            </div>
+            <div class="contact-row">
+              <span>¿Trabajamos a distancia?</span>
+              Sí. Podemos trabajar con tu material grabado, enviarte guiones o coordinar sesiones presenciales
+              según tu ciudad.
+            </div>
+
+            <div class="whatsapp-card">
+              <div>
+                ¿Prefieres hablar por WhatsApp?<br>
+                <strong>Escríbenos ahora mismo.</strong>
+              </div>
+              <a href="https://wa.me/00000000000" target="_blank" class="btn btn-primary">
+                <i class="fa-brands fa-whatsapp"></i> Abrir chat
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-form-card">
+            <!-- NOTA: aquí solo es HTML, deberás programar el envío en PHP o usar un servicio externo -->
+            <form>
+              <div class="form-group">
+                <label for="nombre">Nombre y marca</label>
+                <input type="text" id="nombre" class="form-control" placeholder="Ej: Ana - Restaurante Sazón Criolla">
+              </div>
+              <div class="form-group">
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" class="form-control" placeholder="tucorreo@ejemplo.com">
+              </div>
+              <div class="form-group">
+                <label for="redes">Redes que quieres trabajar</label>
+                <input type="text" id="redes" class="form-control" placeholder="Ej: Instagram, TikTok, YouTube">
+              </div>
+              <div class="form-group">
+                <label for="mensaje">Cuéntanos qué necesitas</label>
+                <textarea id="mensaje" placeholder="Ej: Quiero 8 reels mensuales para mi marca de ropa y apoyo con el manejo de Instagram."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+                Enviar mensaje
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        © <span id="year"></span> Nova Studio. Agencia audiovisual para redes sociales.
+      </div>
+      <div class="footer-social">
+        <a href="#" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="#" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Año automático en el footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Menú móvil
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    if (mobileToggle) {
+      mobileToggle.addEventListener('click', () => {
+        if (mobileMenu.style.display === 'flex') {
+          mobileMenu.style.display = 'none';
+          mobileToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+        } else {
+          mobileMenu.style.display = 'flex';
+          mobileToggle.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
